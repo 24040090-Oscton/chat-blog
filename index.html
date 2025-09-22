@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBlog - Tu Red Social</title>
+    <style>
+        /* 🎨 Tus estilos originales */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f0f2f5; color: #1c1e21; }
+        
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #1c1e21;
+}
+
+/* Login Page Styles */
+.login-container {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-content {
+    display: flex;
+    max-width: 1000px;
+    width: 100%;
+    gap: 80px;
+    align-items: center;
+}
+
+.login-left {
+    flex: 1;
+    color: white;
+}
+
+.login-left h1 {
+    font-size: 56px;
+    font-weight: bold;
+    margin-bottom: 16px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.login-left p {
+    font-size: 24px;
+    line-height: 1.34;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.login-form {
+    background: white;
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+    width: 400px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid #dddfe2;
+    border-radius: 6px;
+    font-size: 17px;
+    background: #f5f6f7;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: #1877f2;
+    box-shadow: 0 0 0 2px rgba(24,119,242,.2);
+}
+
+.login-btn {
+    width: 100%;
+    background: #1877f2;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 16px;
+    transition: background-color 0.2s;
+}
+
+.login-btn:hover {
+    background: #166fe5;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #dadde1;
+}
+
+.divider span {
+    padding: 0 16px;
+    color: #8a8d91;
+    font-size: 14px;
+}
+
+/* Main App Styles */
+.app-container {
+    display: none;
+}
+
+/* Header */
+.header {
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: 56px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    height: 100%;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1877f2;
+}
+
+.search-bar {
+    flex-grow: 1;
+    max-width: 320px;
+    margin: 0 16px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 8px 16px;
+    border: none;
+    background: #f0f2f5;
+    border-radius: 20px;
+    font-size: 15px;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 20px;
+    transition: background-color 0.2s;
+}
+
+.profile-info:hover {
+    background: #f0f2f5;
+}
+
+.profile-pic {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.username {
+    font-weight: 600;
+    color: #050505;
+}
+
+/* Main Content */
+.main-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 72px;
+    gap: 20px;
+}
+
+.main-container.profile-view .right-sidebar {
+    display: none;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    position: sticky;
+    top: 72px;
+    height: fit-content;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 4px;
+}
+
+.sidebar-item:hover {
+    background: #e4e6ea;
+}
+
+.sidebar-item.active {
+    background: #e7f3ff;
+    color: #1877f2;
+}
+
+.sidebar-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+}
+
+/* Feed */
+.feed {
+    flex: 1;
+    max-width: 500px;
+}
+
+.create-post {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.1);
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.create-post-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.create-post input {
+    flex: 1;
+    background: #f0f2f5;
+    border: none;
+    border-radius: 24px;
+    padding: 8px 12px;
+    font-size: 16px;
+}
+
+.post {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.1);
+    margin-bottom: 16px;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    border-bottom: 1px solid #e4e6ea;
+}
+
+.post-header .profile-pic {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+}
+
+.post-info h4 {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.post-info span {
+    color: #65676b;
+    font-size: 13px;
+}
+
+.post-content {
+    padding: 0 16px 16px;
+}
+
+.post-text {
+    margin-bottom: 12px;
+    line-height: 1.33;
+}
+
+.post-image {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.post-actions {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #e4e6ea;
+    padding-top: 8px;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: #65676b;
+    font-weight: 600;
+}
+
+.action-btn:hover {
+    background: #f0f2f5;
+}
+
+/* Right Sidebar */
+.right-sidebar {
+    width: 280px;
+    position: sticky;
+    top: 72px;
+    height: fit-content;
+}
+
+.contacts {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.1);
+    padding: 16px;
+}
+
+.contacts h3 {
+    margin-bottom: 16px;
+    color: #65676b;
+    font-size: 17px;
+}
+
+.contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 4px;
+}
+
+.contact:hover {
+    background: #f0f2f5;
+}
+
+.contact .profile-pic {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+}
+
+.online-indicator {
+    width: 8px;
+    height: 8px;
+    background: #42b883;
+    border-radius: 50%;
+    border: 2px solid white;
+    position: relative;
+    margin-left: -12px;
+    margin-top: 20px;
+}
+
+/* Profile Page */
+.profile-page {
+    display: none;
+    padding-top: 56px;
+}
+
+.profile-header {
+    background: white;
+    margin-bottom: 16px;
+}
+
+.cover-photo {
+    height: 348px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 0 0 8px 8px;
+}
+
+.profile-info-section {
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    margin-top: -60px;
+}
+
+.large-profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 48px;
+    border: 4px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.profile-details h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 24px;
+    color: #65676b;
+    margin-bottom: 16px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.post {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-content {
+        flex-direction: column;
+        gap: 32px;
+    }
+    
+    .main-container {
+        flex-direction: column;
+        padding: 72px 16px 16px;
+    }
+    
+    .sidebar, .right-sidebar {
+        width: 100%;
+        position: static;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-content">
+            <div class="login-left">
+                <h1>ChatBlog</h1>
+                <p>ChatBlog te ayuda a comunicarte y compartir con las personas que forman parte de tu vida.</p>
+            </div>
+            <div class="login-form">
+                <input type="email" id="email" placeholder="Correo electrónico" required>
+                <input type="password" id="password" placeholder="Contraseña" required>
+                <button class="login-btn" onclick="login()">Iniciar sesión</button>
+                <div class="divider"><span>o</span></div>
+                <p style="text-align: center; color: #65676b; font-size: 14px;">
+                    Crea una cuenta para conectar con amigos y familiares.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">ChatBlog</div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar en ChatBlog">
+                </div>
+                <div class="user-menu">
+                    <div class="profile-info" onclick="showProfile()">
+                        <div class="profile-pic" id="headerProfilePic">U</div>
+                        <span class="username" id="headerUsername">Usuario</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <div class="main-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-item active" onclick="showHome()"><i>🏠</i><span>Inicio</span></div>
+                <div class="sidebar-item" onclick="showFriends()"><i>👥</i><span>Amigos</span></div>
+                <div class="sidebar-item"><i>📰</i><span>Para ti</span></div>
+                <div class="sidebar-item"><i>🤝</i><span>Amigos en común</span></div>
+                <div class="sidebar-item"><i>⚙️</i><span>Configuración</span></div>
+                <div class="sidebar-item" onclick="logout()" style="margin-top: 20px; color: #e41e3f;">
+                    <i>🚪</i><span>Cerrar sesión</span>
+                </div>
+            </div>
+
+            <!-- Feed -->
+            <div class="feed" id="feedSection">
+                <div class="create-post">
+                    <div class="create-post-top">
+                        <div class="profile-pic">U</div>
+                        <input type="text" placeholder="¿Qué estás pensando?" onclick="createPost()">
+                    </div>
+                </div>
+                <div id="postsContainer"></div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="right-sidebar">
+                <div class="contacts">
+                    <h3>Contactos</h3>
+                    <div class="contact"><div class="profile-pic">M</div><span>Montse Huerta</span><div class="online-indicator"></div></div>
+                    <div class="contact"><div class="profile-pic">J</div><span>Sebastian Ortiz</span><div class="online-indicator"></div></div>
+                    <div class="contact"><div class="profile-pic">A</div><span>Daniela Ortiz</span></div>
+                    <div class="contact"><div class="profile-pic">C</div><span>Aldo Lopez</span><div class="online-indicator"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="profile-page">
+            <div class="profile-header">
+                <div class="cover-photo"></div>
+                <div class="profile-info-section">
+                    <div class="large-profile-pic" id="profilePic">U</div>
+                    <div class="profile-details">
+                        <h1 id="profileName">Usuario</h1>
+                        <div class="profile-stats">
+                            <span>1,234 amigos</span><span>567 publicaciones</span><span>89 fotos</span>
+                        </div>
+                        <p>Bienvenido a mi perfil, conoceme</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let posts = [
+            { id: 1, author: "Sebas Ortiz", authorInitial: "M", time: "2 horas", text: "¡Desde de las 6:00 am, haciendo senderismo 🌞", image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=300&fit=crop", likes: 1200, comments: 8 },
+            { id: 2, author: "Montse Huerta", authorInitial: "J", time: "3 horas", text: "La vida es mejor con amigos ❤️", image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&h=300&fit=crop", likes: 890, comments: 12 }
+        ];
+
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if(email && password) {
+                const storedPic = localStorage.getItem("profilePic");
+                const storedName = email.split('@')[0];
+                
+                currentUser = { name: storedName, initial: storedName.charAt(0).toUpperCase(), profilePic: storedPic || null };
+
+                // ✅ Guardar sesión
+                localStorage.setItem("currentUser", JSON.stringify(currentUser));
+
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+                document.getElementById('headerUsername').textContent = currentUser.name;
+                document.getElementById('profileName').textContent = currentUser.name;
+
+                updateProfilePics();
+                renderPosts();
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem("currentUser");
+            localStorage.removeItem("profilePic");
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+        }
+
+        function updateProfilePics() {
+            if(currentUser && currentUser.profilePic) {
+                document.getElementById('headerProfilePic').style.backgroundImage = `url(${currentUser.profilePic})`;
+                document.getElementById('headerProfilePic').textContent = "";
+                document.getElementById('profilePic').style.backgroundImage = `url(${currentUser.profilePic})`;
+                document.getElementById('profilePic').textContent = "";
+            } else if(currentUser) {
+                document.getElementById('headerProfilePic').style.backgroundImage = "";
+                document.getElementById('headerProfilePic').textContent = currentUser.initial;
+                document.getElementById('profilePic').style.backgroundImage = "";
+                document.getElementById('profilePic').textContent = currentUser.initial;
+            }
+        }
+
+        function renderPosts() {
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = "";
+            posts.forEach(post => {
+                const postElement = document.createElement('div');
+                postElement.className = 'post';
+                postElement.innerHTML = `
+                    <div class="post-header">
+                        <div class="profile-pic">${post.authorInitial}</div>
+                        <div class="post-info"><h4>${post.author}</h4><span>${post.time}</span></div>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-text">${post.text}</p>
+                        ${post.image ? `<img src="${post.image}" class="post-image">` : ""}
+                        <div class="post-actions">
+                            <div class="action-btn">👍 ${post.likes}</div>
+                            <div class="action-btn">💬 ${post.comments}</div>
+                            <div class="action-btn">↗️ Compartir</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(postElement);
+            });
+        }
+
+        function showProfile() {
+            document.getElementById('feedSection').style.display = 'none';
+            document.querySelector('.right-sidebar').style.display = 'none';
+            document.getElementById('profilePage').style.display = 'block';
+            document.querySelector('.main-container').classList.add('profile-view');
+        }
+
+        function showHome() {
+            document.getElementById('feedSection').style.display = 'block';
+            document.querySelector('.right-sidebar').style.display = 'block';
+            document.getElementById('profilePage').style.display = 'none';
+            document.querySelector('.main-container').classList.remove('profile-view');
+        }
+
+        // 📌 Subir foto de perfil
+        const profilePicElement = document.getElementById("profilePic");
+        profilePicElement.addEventListener("click", () => {
+            const input = document.createElement("input");
+            input.type = "file";
+            input.accept = "image/*";
+            input.onchange = (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const imgData = e.target.result;
+                        currentUser.profilePic = imgData;
+                        localStorage.setItem("profilePic", imgData);
+                        localStorage.setItem("currentUser", JSON.stringify(currentUser));
+                        updateProfilePics();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            input.click();
+        });
+
+        // 🔹 Bloque de corrección: mantener sesión al recargar
+        window.onload = function() {
+            const savedUser = localStorage.getItem("currentUser");
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+                document.getElementById('headerUsername').textContent = currentUser.name;
+                document.getElementById('profileName').textContent = currentUser.name;
+                updateProfilePics();
+                renderPosts();
+            }
+        };
+    </script>
+</body>
+</html>
